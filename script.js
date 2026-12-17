@@ -92,3 +92,66 @@
   }, {threshold: .12});
   targets.forEach(target => observer.observe(target));
 })();
+
+
+// Interactive 3D composition: pointer position controls perspective and depth.
+(() => {
+  const stage = document.getElementById("threeDStage");
+  if (!stage) return;
+  const main = stage.querySelector(".object-main");
+  const back = stage.querySelector(".object-back");
+  const front = stage.querySelector(".object-front");
+  const reset = () => {
+    main.style.transform = "translateZ(70px) rotateY(-18deg) rotateX(8deg)";
+    back.style.transform = "translate(-115px,-55px) translateZ(-55px) rotateY(24deg) rotateZ(-13deg)";
+    front.style.transform = "translate(145px,105px) translateZ(120px)";
+  };
+  stage.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const r = stage.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+    main.style.transform = `translateZ(70px) rotateY(${-18+x*30}deg) rotateX(${8-y*24}deg)`;
+    back.style.transform = `translate(${-115-x*24}px,${-55-y*20}px) translateZ(-55px) rotateY(${24+x*15}deg) rotateZ(-13deg)`;
+    front.style.transform = `translate(${145+x*28}px,${105+y*25}px) translateZ(120px)`;
+  });
+  stage.addEventListener("pointerleave", reset);
+  stage.addEventListener("blur", reset);
+})();
+
+// Scroll image trail: images follow pointer movement and scroll position, then fade out.
+(() => {
+  const stage = document.getElementById("trailStage"), holder = document.getElementById("trailImages");
+  if (!stage || !holder) return;
+  const images = [
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=80",
+    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=80",
+    "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=500&q=80",
+    "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=500&q=80",
+    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80",
+    "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=500&q=80"
+  ];
+  let lastX=-1000,lastY=-1000,lastTime=0,index=0;
+  const spawn = (clientX,clientY) => {
+    const r=stage.getBoundingClientRect(),x=clientX-r.left,y=clientY-r.top,now=performance.now();
+    if(x<0||y<0||x>r.width||y>r.height||Math.hypot(x-lastX,y-lastY)<55||now-lastTime<95)return;
+    lastX=x;lastY=y;lastTime=now;
+    const img=document.createElement("img");img.className="trail-image";img.src=images[index++%images.length];img.alt="";img.draggable=false;
+    img.style.left=x+"px";img.style.top=y+"px";img.style.setProperty("--tilt",(Math.random()*18-9).toFixed(1)+"deg");
+    holder.appendChild(img);img.addEventListener("animationend",()=>img.remove(),{once:true});
+    while(holder.children.length>9)holder.firstElementChild.remove();
+  };
+  stage.addEventListener("pointermove",e=>spawn(e.clientX,e.clientY));
+  stage.addEventListener("pointerdown",e=>{lastX=-1000;lastY=-1000;lastTime=0;spawn(e.clientX,e.clientY);});
+  let ticking=false;
+  window.addEventListener("scroll",()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      const r=stage.getBoundingClientRect();
+      if(r.bottom>0&&r.top<innerHeight){
+        const x=Math.min(r.width-40,Math.max(40,r.width*(.35+Math.sin(scrollY*.012)*.18)));
+        const y=Math.min(r.height-50,Math.max(50,r.height*(.45+Math.cos(scrollY*.009)*.12)));
+        spawn(r.left+x,r.top+y);
+      }
+      ticking=false;
+    });
+  },{passive:true});
+})();

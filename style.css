@@ -983,3 +983,70 @@ a{color:inherit;text-decoration:none}
     }
 }
 
+/*  */
+
+
+
+.three-d-section{background:#e8ebe1;overflow:hidden}
+.three-d-intro{display:flex;justify-content:space-between;align-items:end;gap:40px;margin:70px 0 42px}
+.three-d-intro>p{max-width:330px;color:#68756d;font-size:13px;line-height:1.9}
+.three-d-intro .section-title em,.trail-copy .section-title em{color:#8ba43e}
+.three-d-stage{height:490px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#d6e0c8,#a8b9ad);perspective:1100px;isolation:isolate;outline:none}
+.three-d-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-100%);animation:stageShine 8s ease-in-out infinite}
+@keyframes stageShine{0%,35%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+.three-d-orbit{position:absolute;width:340px;height:340px;border:1px solid #ffffffa0;border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg)}
+.orbit-two{width:450px;height:450px;transform:rotateX(72deg) rotateZ(50deg);border-color:#ffffff65}
+.three-d-object{position:absolute;transform-style:preserve-3d;transition:transform .18s ease-out;box-shadow:25px 35px 50px #243d2d35}
+.object-main{width:210px;height:260px;border-radius:28px;background:linear-gradient(145deg,#e5f0d9,#8fae8d 55%,#526f64);display:flex;flex-direction:column;justify-content:center;padding:28px;color:#183b34;transform:translateZ(70px) rotateY(-18deg) rotateX(8deg);overflow:hidden;border:1px solid #ffffffb0}
+.object-main span{font:500 31px/.95 Manrope,sans-serif;letter-spacing:-2px;z-index:1}.object-main b{font-weight:800}.object-main i{font-style:normal;font-size:45px;margin-top:22px;z-index:1}
+.object-shine{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 35%,#ffffff90 48%,transparent 62%);animation:objectGlow 6s ease-in-out infinite}
+@keyframes objectGlow{50%{transform:translateX(40%) rotate(10deg)}}
+.object-back{width:155px;height:185px;border-radius:24px;background:linear-gradient(135deg,#f2f4df,#a7bda0);transform:translate(-115px,-55px) translateZ(-55px) rotateY(24deg) rotateZ(-13deg)}
+.object-front{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#f1f4d9,#a7c35e);transform:translate(145px,105px) translateZ(120px);box-shadow:inset -12px -14px 22px #536c3650,0 20px 35px #263d2d30}
+.three-d-caption{position:absolute;bottom:22px;left:25px;right:25px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.5px;color:#496052}
+/*  */
+
+/* 07 — Apple-inspired glassmorphism, CSS only */
+.glass-section{background:#101f2d;color:#f5f7f8;position:relative;overflow:hidden}
+.glass-section:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 25%,#6c9b9c55,transparent 32%),radial-gradient(circle at 80% 65%,#8c82c555,transparent 34%),linear-gradient(130deg,#152d3b,#1b293e 55%,#31435a)}
+.glass-section>*{position:relative;z-index:1}
+.glass-intro{margin:80px 0 42px;max-width:640px}.glass-intro h2{margin-bottom:24px}.glass-intro h2 em{color:#b9d8e6}
+.glass-description{max-width:420px;color:#c0cbd2;font-size:13px;line-height:1.9}
+.glass-scene{height:490px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#b7d5d455,transparent 60%)}
+.glass-orb{position:absolute;border-radius:50%;background:linear-gradient(135deg,#d8f5ffb0,#9baddd35 55%,#ffffff65);box-shadow:inset -18px -22px 35px #172d4740,0 25px 60px #050d1c50}
+.glass-orb-one{width:260px;height:260px;left:12%;top:12%;animation:orbFloat 8s ease-in-out infinite}.glass-orb-two{width:170px;height:170px;right:14%;bottom:9%;animation:orbFloat 7s ease-in-out -2s infinite reverse}
+@keyframes orbFloat{50%{transform:translate3d(0,-22px,0)}}
+.glass-panel{backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);background:linear-gradient(135deg,#ffffff3a,#ffffff0d 55%,#d5f2ff22);border:1px solid #ffffff70;box-shadow:inset 1px 1px 1px #ffffff80,0 25px 70px #07101c55;color:#f6fbff;position:absolute;overflow:hidden}
+.glass-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff38,transparent 28%,transparent 72%,#ffffff12);pointer-events:none}
+.glass-panel-main{width:min(390px,75%);height:350px;border-radius:30px;padding:25px 30px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg);animation:glassFloat 7s ease-in-out infinite}
+@keyframes glassFloat{50%{transform:translate(-50%,-53%) rotate(-2deg)}}
+.glass-panel-top,.glass-panel-bottom{display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:1.5px;color:#e4f0f5}
+.glass-dot{width:7px;height:7px;background:#c6f28a;border-radius:50%;box-shadow:0 0 12px #c6f28a}
+.glass-symbol{font-size:42px;line-height:1;margin-top:32px;color:#d8f0f4}
+.glass-panel-main h3{font:600 37px/.98 Manrope,sans-serif;letter-spacing:-2px;margin-top:8px}.glass-panel-main p{font-size:10px;color:#d1e0e7;margin-top:12px}
+.glass-panel-bottom{position:absolute;bottom:24px;left:30px;right:30px}
+.glass-panel-small{width:210px;height:105px;right:9%;top:12%;border-radius:20px;padding:17px 20px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(8deg);animation:smallGlassFloat 6s ease-in-out infinite}
+.glass-panel-small span{font-size:7px;letter-spacing:1.4px}.glass-panel-small b{font:400 30px Georgia,serif}
+@keyframes smallGlassFloat{50%{transform:translateY(-13px) rotate(4deg)}}
+
+
+/* */
+
+/* 08 — Scroll and pointer image trail */
+.trail-section{background:#f1f2eb;overflow:hidden}
+.trail-copy{margin:75px 0 38px;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:30px}
+.trail-copy .eyebrow{grid-column:1/-1}.trail-copy>p:last-child{max-width:340px;color:#69756e;font-size:13px;line-height:1.9;padding-bottom:7px}
+.trail-stage{height:440px;position:relative;overflow:hidden;background:linear-gradient(135deg,#dbe4d5,#a9c2b5 55%,#d5d8c4);cursor:crosshair;isolation:isolate}
+.trail-stage:before,.trail-stage:after{content:"";position:absolute;border:1px solid #ffffff80;border-radius:50%;width:430px;height:430px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
+.trail-stage:after{width:580px;height:580px;border-color:#ffffff45}
+.trail-hint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#3d5a4d;text-align:center;font-size:8px;letter-spacing:2px;line-height:1.8;pointer-events:none}
+.trail-cross{font-size:35px;line-height:1;color:#78944a}.trail-stage-label{position:absolute;bottom:18px;left:20px;font-size:8px;letter-spacing:1.5px;color:#496052}
+.trail-image{position:absolute;width:clamp(105px,14vw,175px);height:clamp(135px,18vw,220px);object-fit:cover;transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scale(.8);opacity:0;animation:trailReveal 1.15s cubic-bezier(.2,.75,.25,1) forwards;pointer-events:none;box-shadow:0 15px 35px #243d2d45;border:5px solid #f4f4eb}
+@keyframes trailReveal{0%{opacity:0;transform:translate(-50%,-42%) rotate(var(--tilt,0deg)) scale(.65)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) rotate(var(--tilt,0deg)) scale(1.02)}}
+@media(max-width:700px){
+ .three-d-intro{display:block;margin:55px 0 30px}.three-d-intro>p{margin-top:24px}.three-d-stage{height:390px}.object-main{width:175px;height:220px}.object-back{width:125px;height:155px;transform:translate(-90px,-45px) translateZ(-55px) rotateY(24deg) rotateZ(-13deg)}.object-front{width:70px;height:70px;transform:translate(115px,90px) translateZ(120px)}
+ .glass-intro{margin:60px 0 30px}.glass-scene{height:410px}.glass-panel-main{height:320px;padding:22px}.glass-panel-main h3{font-size:32px}.glass-panel-small{right:1%;top:4%;width:155px;height:85px}.glass-orb-one{left:-8%;width:200px;height:200px}.glass-orb-two{right:-8%;width:130px;height:130px}
+ .trail-copy{display:block;margin:55px 0 30px}.trail-copy>p:last-child{margin-top:22px}.trail-stage{height:370px}
+ .main-nav{gap:10px}.main-nav a{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.three-d-stage:before,.object-shine,.glass-orb,.glass-panel-main,.glass-panel-small{animation:none!important}}
