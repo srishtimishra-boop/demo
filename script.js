@@ -80,7 +80,7 @@
 
 // Add an in-view class to support gentle reveal on section entry.
 (() => {
-  const targets = document.querySelectorAll(".motion-section, .ripple-section, .compare-section, .contact-section");
+  const targets = document.querySelectorAll(".motion-section, .ripple-section, .compare-section, .three-d-section, .glass-section, .trail-section, .contact-section");
   if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
